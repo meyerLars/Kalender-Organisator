@@ -1,35 +1,54 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react'
 import demoJson from '../../data/demo/demo-zyklus.json'
 import { entferneEintrag } from '../engine/bearbeiten.ts'
+import { formatiereDatum } from '../engine/datum.ts'
 import { analysiere } from '../engine/konflikte.ts'
 import { pruefePlan } from '../engine/schema.ts'
 import type { IsoDatum, Plan } from '../engine/typen.ts'
 import { verschiebe } from '../engine/verschieben.ts'
+import { planAbHeute } from '../engine/zeitversatz.ts'
 import { browserSpeicher, exportiereJson, importiereJson } from '../speicher/speicher.ts'
 import { BearbeitenDialog, type DialogModus, type Speichern } from './dialoge/BearbeitenDialog.tsx'
 import { Vorschau, type VorschauDaten } from './dialoge/Vorschau.tsx'
 import { KonfliktLeiste } from './KonfliktLeiste.tsx'
+import { Kalender } from './kalender/Kalender.tsx'
 import { Liste } from './liste/Liste.tsx'
-import { SZENARIEN, szenarioMoeglich, type Szenario } from './szenarien.ts'
+import { demoVersatz, SZENARIEN, szenarioMoeglich, szenarioStart, type Szenario } from './szenarien.ts'
 import { starteVerlauf, verlaufReducer } from './verlauf.ts'
 import { Zeitstrahl } from './zeitstrahl/Zeitstrahl.tsx'
 
-/** Stichtag der Demo-Daten, passend zu den Abnahmekriterien */
-const DEMO_HEUTE = '2027-02-01'
+/** Stichtag, zu dem die Original-Demo passt (Abnahmekriterien). Die Oberfläche verschiebt die Demo auf heute. */
+const DEMO_STICHTAG = '2027-02-01'
 
-function demoPlan(): Plan {
+/** Heutiges Datum in lokaler Zeit. Nur in der Oberfläche; die Engine bekommt „heute“ als Parameter. */
+function echtesHeute(): IsoDatum {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+function originalDemo(): Plan {
   const r = pruefePlan(structuredClone(demoJson))
   if (!r.ok) throw new Error(`Demo-Daten ungültig:\n${r.fehler.join('\n')}`)
   return r.plan
 }
 
+/** Demo so verschoben, dass der Zyklus ab heute läuft (ganze Wochen, Feiertage umgangen). */
+function demoPlan(heute: IsoDatum): Plan {
+  return planAbHeute(originalDemo(), DEMO_STICHTAG, heute).plan
+}
+
 const speicher = browserSpeicher(window.localStorage)
+const START_HEUTE = echtesHeute()
 const gespeichert = speicher.laden()
+// Eine unveränderte Original-Demo aus einer früheren Version wird durch die Demo ab heute ersetzt.
+const startPlan =
+  gespeichert && JSON.stringify(gespeichert.plan) !== JSON.stringify(originalDemo()) ? gespeichert.plan : demoPlan(START_HEUTE)
 
 // Ansicht über den Hash, weil GitHub Pages keine echten Pfade kennt (E12)
-type Ansicht = 'zeitstrahl' | 'liste'
+type Ansicht = 'zeitstrahl' | 'kalender' | 'liste'
 function ansichtAusHash(): Ansicht {
-  return window.location.hash === '#liste' ? 'liste' : 'zeitstrahl'
+  const h = window.location.hash.slice(1)
+  return h === 'liste' || h === 'kalender' ? h : 'zeitstrahl'
 }
 function abonniereHash(cb: () => void) {
   window.addEventListener('hashchange', cb)
@@ -43,8 +62,9 @@ interface Meldung {
 }
 
 export function App() {
-  const [verlauf, dispatch] = useReducer(verlaufReducer, gespeichert?.plan ?? demoPlan(), starteVerlauf)
-  const [heute, setHeute] = useState<IsoDatum>(gespeichert?.heute ?? DEMO_HEUTE)
+  const [verlauf, dispatch] = useReducer(verlaufReducer, startPlan, starteVerlauf)
+  // Stichtag ist immer das echte Heute; in der Kopfzeile für Vorführungen änderbar
+  const [heute, setHeute] = useState<IsoDatum>(START_HEUTE)
   const ansicht = useSyncExternalStore(abonniereHash, ansichtAusHash)
   const [markiert, setMarkiert] = useState<string | null>(null)
   const [dialog, setDialog] = useState<DialogModus | null>(null)
@@ -93,7 +113,7 @@ export function App() {
     setMeldung(null)
     if (s.art === 'verschieben') {
       setMarkiert(s.id)
-      zeigeVorschau(plan, s.id, s.neuerStart, `Szenario ${s.key}: ${s.titel}`)
+      zeigeVorschau(plan, s.id, szenarioStart(plan, s), `Szenario ${s.key}: ${s.titel}`)
     } else {
       setDialog({
         art: 'neu',
@@ -136,7 +156,7 @@ export function App() {
           <h1>{plan.meta.titel}</h1>
         </div>
         <div className="kopf-aktionen">
-          <label className="stichtag" title="„Heute“ für Fenster, Vorschläge und Warnungen. Die Demo rechnet mit dem 01.02.2027.">
+          <label className="stichtag" title="„Heute“ für Fenster, Vorschläge und Warnungen. Startet immer mit dem echten Datum.">
             Stichtag <input type="date" value={heute} onChange={(e) => e.target.value && setHeute(e.target.value)} />
           </label>
           <button type="button" onClick={() => dispatch({ typ: 'rueckgaengig' })} disabled={!verlauf.zurueck.length} title="Rückgängig (Strg/⌘+Z)" aria-label="Rückgängig">
@@ -168,8 +188,9 @@ export function App() {
           <button
             type="button"
             onClick={() => {
-              uebernehmen(demoPlan(), 'Demo zurückgesetzt')
-              setHeute(DEMO_HEUTE)
+              const h = echtesHeute()
+              uebernehmen(demoPlan(h), 'Demo zurückgesetzt (ab heute)')
+              setHeute(h)
             }}
           >
             Demo zurücksetzen
@@ -181,7 +202,12 @@ export function App() {
         <nav className="szenarien" aria-label="Demo-Szenarien">
           <span className="tipp">Szenarien:</span>
           {demoSzenarien.map((s) => (
-            <button key={s.key} type="button" onClick={() => szenario(s)} title={s.beschreibung}>
+            <button
+              key={s.key}
+              type="button"
+              onClick={() => szenario(s)}
+              title={s.art === 'verschieben' ? `${s.beschreibung}: ${s.id} auf ${formatiereDatum(szenarioStart(plan, s))}` : s.beschreibung}
+            >
               <strong>{s.key}</strong> {s.titel}
             </button>
           ))}
@@ -208,6 +234,9 @@ export function App() {
         <a href="#zeitstrahl" aria-current={ansicht === 'zeitstrahl' ? 'page' : undefined}>
           Zeitstrahl
         </a>
+        <a href="#kalender" aria-current={ansicht === 'kalender' ? 'page' : undefined}>
+          Kalender
+        </a>
         <a href="#liste" aria-current={ansicht === 'liste' ? 'page' : undefined}>
           Liste
         </a>
@@ -230,6 +259,19 @@ export function App() {
                 zeigeVorschau(plan, id, start, `${id} verschieben`)
               }}
             />
+          ) : ansicht === 'kalender' ? (
+            <Kalender
+              plan={plan}
+              analyse={analyse}
+              heute={heute}
+              markiert={markiert}
+              onAuswahl={auswahl}
+              onVerschieben={(id, start) => {
+                setMarkiert(id)
+                zeigeVorschau(plan, id, start, `${id} verschieben`)
+              }}
+              onNeu={(datum) => setDialog({ art: 'neu', vorlage: { eintrag: { start: datum }, vorgaenger: [], nachfolger: [] } })}
+            />
           ) : (
             <Liste plan={plan} analyse={analyse} markiert={markiert} onAuswahl={auswahl} />
           )}
@@ -238,7 +280,11 @@ export function App() {
       </main>
 
       <footer className="fuss">
-        Daten bleiben in diesem Browser (localStorage) und werden nirgends hochgeladen. Demo mit fiktiven Daten.
+        Daten bleiben in diesem Browser (localStorage) und werden nirgends hochgeladen. Demo mit fiktiven Daten
+        {demoVersatz(plan) !== 0 && szenarioMoeglich(plan, SZENARIEN[0]!)
+          ? `, um ${Math.abs(demoVersatz(plan) / 7)} Wochen verschoben, damit der Zyklus ab heute läuft`
+          : ''}
+        .
       </footer>
 
       {dialog && (

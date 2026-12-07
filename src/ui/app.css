@@ -733,3 +733,288 @@ details {
   color: var(--leise);
   font-size: 0.8rem;
 }
+
+/* Kalender */
+.kal-werkzeuge {
+  gap: 0.6rem 1rem;
+}
+
+.segment,
+.blaettern {
+  display: inline-flex;
+}
+
+.segment button,
+.blaettern button {
+  border-radius: 0;
+  margin-left: -1px;
+}
+
+.segment button:first-child,
+.blaettern button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.segment button:last-child,
+.blaettern button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.segment button[aria-pressed='true'] {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: #fff;
+}
+
+.kal-titel {
+  margin: 0;
+  font-size: 1.05rem;
+  min-width: 13rem;
+}
+
+.kal-monat {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--linie);
+  border-left: 1px solid var(--linie);
+}
+
+.kal-monat > div {
+  border-right: 1px solid var(--linie);
+  border-bottom: 1px solid var(--linie);
+}
+
+.kal-wochentag {
+  padding: 0.25rem 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--leise);
+  background: var(--grund);
+}
+
+.kal-tag {
+  min-height: 7.5rem;
+  padding: 0.2rem 0.25rem 0.3rem;
+  background: var(--flaeche);
+  min-width: 0;
+}
+
+.kal-tag.frei {
+  background: #f3f5f7;
+}
+
+.kal-tag.kritisch-gelb {
+  background: #fffbe0;
+}
+
+.kal-tag.kritisch-rot {
+  background: #fff0ee;
+}
+
+.kal-tag.fremd {
+  opacity: 0.5;
+}
+
+.kal-tag.heute .tagnummer {
+  background: var(--akzent);
+  color: #fff;
+}
+
+.kal-tag.ziel,
+.kal-tagesansicht.ziel {
+  outline: 2px dashed var(--akzent);
+  outline-offset: -2px;
+}
+
+.kal-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: center;
+  margin-bottom: 0.2rem;
+  font-size: 0.72rem;
+}
+
+.tagnummer {
+  border: none;
+  background: none;
+  border-radius: 10px;
+  min-width: 1.6rem;
+  padding: 0 0.3rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.feiertag {
+  color: var(--rot);
+}
+
+.abwesend {
+  color: var(--leise);
+  background: repeating-linear-gradient(45deg, #eef1f4, #eef1f4 3px, #d8dee4 3px, #d8dee4 5px);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+}
+
+.last {
+  border-radius: 4px;
+  padding: 0 0.3rem;
+}
+
+.last.gelb {
+  background: var(--gelb-hell);
+  color: var(--gelb);
+}
+
+.last.rot {
+  background: var(--rot-hell);
+  color: var(--rot);
+}
+
+.kal-eintraege {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.chip {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 0.74rem;
+  line-height: 1.25;
+  padding: 0.1rem 0.3rem;
+  border: 1px solid transparent;
+  border-left: 4px solid;
+  border-radius: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: grab;
+}
+
+.kal-woche .chip,
+.tag-liste .chip {
+  white-space: normal;
+}
+
+.chip.konflikt {
+  border-color: var(--rot);
+  border-left-color: var(--rot) !important;
+}
+
+.chip.markiert {
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+.chip.erledigt {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.chip .uhrzeit,
+.chip .zeitraum,
+.chip .beteiligte {
+  color: var(--leise);
+}
+
+.mehr {
+  border: none;
+  background: none;
+  padding: 0 0.2rem;
+  font-size: 0.74rem;
+  color: var(--akzent);
+  text-align: left;
+}
+
+.kal-woche {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(8rem, 1fr));
+  border: 1px solid var(--linie);
+  overflow-x: auto;
+}
+
+.kal-woche > .kal-tag {
+  border-right: 1px solid var(--linie);
+  min-height: 22rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.kal-woche > .kal-tag:last-child {
+  border-right: none;
+}
+
+.kal-woche .kal-eintraege {
+  flex: 1;
+  align-content: start;
+}
+
+.kal-zahl {
+  font-size: 0.72rem;
+  color: var(--leise);
+  text-align: right;
+}
+
+.kal-tagesansicht {
+  padding: 0.25rem;
+}
+
+.tag-infos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.tag-infos .last {
+  padding: 0.15rem 0.4rem;
+}
+
+.tag-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tag-liste li {
+  border: 1px solid var(--linie-hell);
+  border-left: 5px solid;
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.tag-liste li.markiert {
+  background: #ddf4ff;
+}
+
+.tag-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  align-items: baseline;
+}
+
+.tag-liste .konflikt {
+  color: var(--rot);
+  font-size: 0.83rem;
+}
+
+.tag-liste .warnung {
+  color: var(--gelb);
+  font-size: 0.83rem;
+}
+
+@media (max-width: 700px) {
+  .kal-tag {
+    min-height: 4.5rem;
+  }
+
+  .kal-monat .chip strong ~ * {
+    display: none;
+  }
+}

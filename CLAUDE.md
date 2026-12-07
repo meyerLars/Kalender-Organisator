@@ -34,7 +34,7 @@ npm run build      # Ausgabe in dist/, base = /Kalender-Organisator/
 ```
 src/
   engine/          reine Logik, kein React/DOM/Date.now()
-    typen.ts schema.ts datum.ts feiertage.ts graph.ts fenster.ts
+    typen.ts schema.ts datum.ts feiertage.ts kalender.ts graph.ts fenster.ts
     auslastung.ts konflikte.ts besterTag.ts verschieben.ts unterlagen.ts
     *.test.ts
   speicher/        localStorage, Import/Export hinter einer Schnittstelle

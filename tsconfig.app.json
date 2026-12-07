@@ -19,5 +19,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "data/demo/*.json"]
+  "include": ["src", "data/demo/*.json"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/engine/testhilfen.ts"]
 }

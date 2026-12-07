@@ -58,8 +58,9 @@ export function spaetestesEndeVor(startNachfolger: IsoDatum, abstand: Abstand, k
  * Fenster aller Einträge.
  * Frühest: aus dem aktuellen Ende der direkten Vorgänger (ENTSCHEIDUNGEN E17).
  * Spätest: rückwärts aus dem spätesten Start der Nachfolger, verankert an festen Einträgen.
+ * optionen.beweglich: dieser Eintrag wird wie ein beweglicher behandelt (für „Besten Tag vorschlagen“).
  */
-export function berechneFenster(plan: Plan): Map<string, Fenster> {
+export function berechneFenster(plan: Plan, optionen: { beweglich?: string } = {}): Map<string, Fenster> {
   const kal = kalenderFuer(plan)
   const eintrag = new Map(plan.eintraege.map((e) => [e.id, e]))
   const reihenfolge = topologischeReihenfolge(plan)
@@ -67,7 +68,7 @@ export function berechneFenster(plan: Plan): Map<string, Fenster> {
 
   for (const id of [...reihenfolge].reverse()) {
     const e = eintrag.get(id)!
-    if (istFest(plan, e)) {
+    if (istFest(plan, e) && id !== optionen.beweglich) {
       spaetest.set(id, e.start)
       continue
     }
@@ -83,7 +84,7 @@ export function berechneFenster(plan: Plan): Map<string, Fenster> {
 
   const ergebnis = new Map<string, Fenster>()
   for (const e of plan.eintraege) {
-    const fest = istFest(plan, e)
+    const fest = istFest(plan, e) && e.id !== optionen.beweglich
     let fruehest: IsoDatum | null = null
     if (fest) fruehest = e.start
     else {

@@ -1,18 +1,12 @@
 name: Deploy auf GitHub Pages
 
-# Solange das Repo privat ist, nur manueller Start (Actions → „Deploy auf GitHub Pages“ → „Run workflow“),
-# weil GitHub Pages im kostenlosen Konto nur für öffentliche Repos läuft (siehe ENTSCHEIDUNGEN.md, E13).
-#
-# Nach der Veröffentlichung zusätzlich bei Push auf main deployen: den Block unten so ergänzen
-#
-#   on:
-#     workflow_dispatch:
-#     push:
-#       branches: [main]
-#
-# und unter Settings → Pages als Quelle „GitHub Actions“ wählen.
+# Baut die Demo-Seite und veröffentlicht sie unter https://meyerlars.github.io/Kalender-Organisator/.
+# Läuft bei jedem Push auf main und lässt sich unter Actions → „Run workflow“ auch von Hand starten.
+# Voraussetzung: Settings → Pages → Source „GitHub Actions“ (seit 07.12.2026 gesetzt).
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read

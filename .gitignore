@@ -1,0 +1,19 @@
+# Abhängigkeiten und Builds
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Umgebung
+.env
+.env.*
+*.local
+
+# Echte Daten: nie committen
+data/private/
+
+# System
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

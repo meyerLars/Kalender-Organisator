@@ -1,0 +1,1001 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "titel": "Demo: Gremienzyklus bis zur Aufsichtsratssitzung",
+    "quelle": "Anonymisierte, zeitlich verschobene Beispieldaten",
+    "vertraulich": false,
+    "hinweis": "Fiktive Namen und Kürzel. Für die öffentliche Demo-Seite."
+  },
+  "einstellungen": {
+    "arbeitstage": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "bundesland": "NW",
+    "feiertageBeruecksichtigen": true,
+    "warnSchwelleProTag": 3,
+    "maxEintraegeProTag": 5,
+    "maxEintraegeProPersonUndTag": 2,
+    "standardMindestabstand": {
+      "wert": 1,
+      "einheit": "arbeitstage"
+    },
+    "suchHorizontArbeitstage": 20,
+    "mindestPufferArbeitstage": 2,
+    "gewichte": {
+      "tageslast": 10,
+      "personenlast": 15,
+      "nachbartage": 3,
+      "sitzungstag": 8,
+      "pufferFehlt": 5,
+      "verschiebung": 1
+    }
+  },
+  "personen": [
+    {
+      "id": "RF",
+      "name": "RF",
+      "rolle": "Referentin Final-Check"
+    },
+    {
+      "id": "AS",
+      "name": "AS",
+      "rolle": "Assistenz"
+    },
+    {
+      "id": "FI",
+      "name": "FI",
+      "rolle": "Finanzen"
+    }
+  ],
+  "abwesenheiten": [
+    {
+      "personId": "RF",
+      "von": "2027-02-22",
+      "bis": "2027-03-05",
+      "grund": "Urlaub"
+    }
+  ],
+  "slotSerien": [
+    {
+      "id": "GFS",
+      "name": "GF-Sitzung",
+      "termineBekannt": [
+        "2027-02-10",
+        "2027-02-17",
+        "2027-03-01"
+      ],
+      "hinweis": "Demo"
+    },
+    {
+      "id": "GFU",
+      "name": "GF-Umlauf",
+      "termineBekannt": [
+        "2027-02-23"
+      ],
+      "hinweis": "Demo"
+    }
+  ],
+  "gremien": [
+    {
+      "id": "JF",
+      "name": "Jour fixe Abteilungsleitung",
+      "farbe": "#7e57c2"
+    },
+    {
+      "id": "PA",
+      "name": "Personalausschuss",
+      "farbe": "#1e88e5"
+    },
+    {
+      "id": "PR",
+      "name": "Prüfungsausschuss",
+      "farbe": "#00897b"
+    },
+    {
+      "id": "PF",
+      "name": "Prüfungsausschuss – Finanzteil",
+      "farbe": "#ef6c00"
+    },
+    {
+      "id": "AR",
+      "name": "Aufsichtsratssitzung",
+      "farbe": "#c2185b",
+      "istZiel": true
+    }
+  ],
+  "unterlagen": [
+    {
+      "id": "JF-U",
+      "gremiumId": "JF",
+      "titel": "Unterlage Jour fixe",
+      "version": null,
+      "status": null,
+      "ablageLink": null,
+      "historie": []
+    },
+    {
+      "id": "PA-U",
+      "gremiumId": "PA",
+      "titel": "Unterlage Personalausschuss",
+      "version": null,
+      "status": null,
+      "ablageLink": null,
+      "historie": []
+    },
+    {
+      "id": "PA-S",
+      "gremiumId": "PA",
+      "titel": "Sprechtext Personalausschuss",
+      "version": null,
+      "status": null,
+      "ablageLink": null,
+      "historie": []
+    },
+    {
+      "id": "PR-U",
+      "gremiumId": "PR",
+      "titel": "Unterlage Prüfungsausschuss (ohne Finanzteil)",
+      "version": null,
+      "status": null,
+      "ablageLink": null,
+      "historie": []
+    },
+    {
+      "id": "PR-S",
+      "gremiumId": "PR",
+      "titel": "Sprechtext Prüfungsausschuss",
+      "version": null,
+      "status": null,
+      "ablageLink": null,
+      "historie": []
+    },
+    {
+      "id": "PF-U",
+      "gremiumId": "PF",
+      "titel": "Planung & Quartalsbericht",
+      "version": null,
+      "status": null,
+      "ablageLink": null,
+      "historie": []
+    },
+    {
+      "id": "AR-A",
+      "gremiumId": "AR",
+      "titel": "Einladung & Agenda Aufsichtsrat",
+      "version": null,
+      "status": null,
+      "ablageLink": null,
+      "historie": []
+    },
+    {
+      "id": "AR-U",
+      "gremiumId": "AR",
+      "titel": "Unterlage Aufsichtsrat",
+      "version": null,
+      "status": null,
+      "ablageLink": null,
+      "historie": []
+    }
+  ],
+  "eintraege": [
+    {
+      "id": "JF-1",
+      "gremiumId": "JF",
+      "titel": "Final-Check Unterlage",
+      "art": "aufgabe",
+      "start": "2027-02-10",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "RF"
+      ],
+      "unterlageId": "JF-U",
+      "station": "final-check",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "JF-2",
+      "gremiumId": "JF",
+      "titel": "Abgabe Unterlage für GF-Sitzung",
+      "art": "aufgabe",
+      "start": "2027-02-11",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "AS"
+      ],
+      "unterlageId": "JF-U",
+      "station": "abgabe",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "JF-3",
+      "gremiumId": "JF",
+      "titel": "Freigabe Unterlage in GF-Sitzung",
+      "art": "freigabe",
+      "start": "2027-02-17",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "JF-U",
+      "station": "freigabe",
+      "slot": "GFS",
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "JF-4",
+      "gremiumId": "JF",
+      "titel": "Jour fixe – Sitzung",
+      "art": "sitzung",
+      "start": "2027-02-23",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": true,
+      "beteiligte": [],
+      "unterlageId": null,
+      "station": null,
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PA-1",
+      "gremiumId": "PA",
+      "titel": "Ausarbeitung Zielvorlage",
+      "art": "aufgabe",
+      "start": "2027-02-04",
+      "ende": "2027-02-05",
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "RF"
+      ],
+      "unterlageId": "PA-U",
+      "station": "erstellung",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PA-2",
+      "gremiumId": "PA",
+      "titel": "Final-Check Unterlage",
+      "art": "aufgabe",
+      "start": "2027-02-08",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "RF"
+      ],
+      "unterlageId": "PA-U",
+      "station": "final-check",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PA-3",
+      "gremiumId": "PA",
+      "titel": "Empfehlung Geschäftsführung",
+      "art": "aufgabe",
+      "start": "2027-02-08",
+      "ende": "2027-02-09",
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "PA-U",
+      "station": "empfehlung",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PA-4",
+      "gremiumId": "PA",
+      "titel": "Einreichung Unterlage",
+      "art": "aufgabe",
+      "start": "2027-02-09",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "PA-U",
+      "station": "abgabe",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PA-5",
+      "gremiumId": "PA",
+      "titel": "Freigabe Unterlage in GF-Sitzung",
+      "art": "freigabe",
+      "start": "2027-02-10",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "PA-U",
+      "station": "freigabe",
+      "slot": "GFS",
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PA-6",
+      "gremiumId": "PA",
+      "titel": "Versand Unterlagen an Aufsichtsrat",
+      "art": "aufgabe",
+      "start": "2027-02-12",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "PA-U",
+      "station": "versand",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PA-7",
+      "gremiumId": "PA",
+      "titel": "Final-Check Sprechtext",
+      "art": "aufgabe",
+      "start": "2027-02-18",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "RF"
+      ],
+      "unterlageId": "PA-S",
+      "station": "final-check",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PA-8",
+      "gremiumId": "PA",
+      "titel": "Sprechtext an GF (Mail)",
+      "art": "aufgabe",
+      "start": "2027-02-24",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "AS"
+      ],
+      "unterlageId": "PA-S",
+      "station": "versand",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PA-9",
+      "gremiumId": "PA",
+      "titel": "Personalausschuss – Sitzung",
+      "art": "sitzung",
+      "start": "2027-03-01",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": true,
+      "beteiligte": [],
+      "unterlageId": null,
+      "station": null,
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PR-1",
+      "gremiumId": "PR",
+      "titel": "Zulieferung Unterlagen",
+      "art": "aufgabe",
+      "start": "2027-02-17",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "PR-U",
+      "station": "erstellung",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PR-2",
+      "gremiumId": "PR",
+      "titel": "Final-Check Unterlage ohne Finanzteil",
+      "art": "aufgabe",
+      "start": "2027-02-18",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "RF"
+      ],
+      "unterlageId": "PR-U",
+      "station": "final-check",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PR-3",
+      "gremiumId": "PR",
+      "titel": "Einleitung GF-Umlauf",
+      "art": "aufgabe",
+      "start": "2027-02-19",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "PR-U",
+      "station": "abgabe",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PR-4",
+      "gremiumId": "PR",
+      "titel": "Freigabe Unterlage im GF-Umlauf",
+      "art": "freigabe",
+      "start": "2027-02-23",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "PR-U",
+      "station": "freigabe",
+      "slot": "GFU",
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PR-5",
+      "gremiumId": "PR",
+      "titel": "Versand Unterlagen an Aufsichtsrat",
+      "art": "aufgabe",
+      "start": "2027-03-01",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "PR-U",
+      "station": "versand",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PR-6",
+      "gremiumId": "PR",
+      "titel": "Final-Check Sprechtext",
+      "art": "aufgabe",
+      "start": "2027-03-08",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "RF"
+      ],
+      "unterlageId": "PR-S",
+      "station": "final-check",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PR-7",
+      "gremiumId": "PR",
+      "titel": "Sprechtext an GF (Mail)",
+      "art": "aufgabe",
+      "start": "2027-03-10",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "AS"
+      ],
+      "unterlageId": "PR-S",
+      "station": "versand",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PR-8",
+      "gremiumId": "PR",
+      "titel": "Prüfungsausschuss – Sitzung",
+      "art": "sitzung",
+      "start": "2027-03-16",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": true,
+      "beteiligte": [],
+      "unterlageId": null,
+      "station": null,
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PF-1",
+      "gremiumId": "PF",
+      "titel": "Zulieferung Planung",
+      "art": "frist",
+      "start": "2027-02-26",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "PF-U",
+      "station": "erstellung",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PF-2",
+      "gremiumId": "PF",
+      "titel": "Zulieferung Quartalsbericht",
+      "art": "frist",
+      "start": "2027-03-01",
+      "ende": null,
+      "uhrzeit": "14:00",
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "PF-U",
+      "station": "erstellung",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "PF-3",
+      "gremiumId": "PF",
+      "titel": "Freigabe Planung & Quartalsbericht in GF-Sitzung",
+      "art": "freigabe",
+      "start": "2027-03-01",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "FI",
+        "AS"
+      ],
+      "unterlageId": "PF-U",
+      "station": "freigabe",
+      "slot": "GFS",
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "AR-1",
+      "gremiumId": "AR",
+      "titel": "Freigabe Agenda in GF-Sitzung",
+      "art": "freigabe",
+      "start": "2027-02-10",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "AR-A",
+      "station": "freigabe",
+      "slot": "GFS",
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "AR-2",
+      "gremiumId": "AR",
+      "titel": "Hauptarbeitswoche Aufsichtsrat",
+      "art": "aufgabe",
+      "start": "2027-02-15",
+      "ende": "2027-02-19",
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "RF"
+      ],
+      "unterlageId": "AR-U",
+      "station": "erstellung",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "AR-3",
+      "gremiumId": "AR",
+      "titel": "Final-Check Unterlage",
+      "art": "aufgabe",
+      "start": "2027-02-18",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [
+        "RF"
+      ],
+      "unterlageId": "AR-U",
+      "station": "final-check",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "AR-4",
+      "gremiumId": "AR",
+      "titel": "Einladung und Agenda an Aufsichtsrat",
+      "art": "aufgabe",
+      "start": "2027-02-23",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "AR-A",
+      "station": "versand",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "AR-5",
+      "gremiumId": "AR",
+      "titel": "Freigabe Unterlage in GF-Sitzung",
+      "art": "freigabe",
+      "start": "2027-03-01",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "AR-U",
+      "station": "freigabe",
+      "slot": "GFS",
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "AR-6",
+      "gremiumId": "AR",
+      "titel": "Versand Entwurf an Fachbereich",
+      "art": "aufgabe",
+      "start": "2027-03-04",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "AR-U",
+      "station": "entwurf-versand",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "AR-7",
+      "gremiumId": "AR",
+      "titel": "Versand Unterlagen an Aufsichtsrat",
+      "art": "aufgabe",
+      "start": "2027-03-10",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": false,
+      "beteiligte": [],
+      "unterlageId": "AR-U",
+      "station": "versand",
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    },
+    {
+      "id": "AR-8",
+      "gremiumId": "AR",
+      "titel": "Aufsichtsratssitzung",
+      "art": "sitzung",
+      "start": "2027-03-25",
+      "ende": null,
+      "uhrzeit": null,
+      "fix": true,
+      "beteiligte": [],
+      "unterlageId": null,
+      "station": null,
+      "slot": null,
+      "erledigt": false,
+      "notiz": null
+    }
+  ],
+  "abhaengigkeiten": [
+    {
+      "von": "JF-1",
+      "nach": "JF-2",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "JF-2",
+      "nach": "JF-3",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "JF-3",
+      "nach": "JF-4",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PA-1",
+      "nach": "PA-2",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PA-2",
+      "nach": "PA-4",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PA-3",
+      "nach": "PA-4",
+      "mindestabstand": {
+        "wert": 0,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PA-4",
+      "nach": "PA-5",
+      "mindestabstand": {
+        "wert": 0,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PA-5",
+      "nach": "PA-6",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PA-6",
+      "nach": "PA-9",
+      "mindestabstand": {
+        "wert": 14,
+        "einheit": "kalendertage"
+      },
+      "quelle": "vermutet",
+      "hinweis": "Annahme: Unterlagen gehen mindestens 14 Kalendertage vor der Sitzung raus."
+    },
+    {
+      "von": "PA-7",
+      "nach": "PA-8",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PA-8",
+      "nach": "PA-9",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PR-1",
+      "nach": "PR-2",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PR-2",
+      "nach": "PR-3",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PR-3",
+      "nach": "PR-4",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PR-4",
+      "nach": "PR-5",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PR-5",
+      "nach": "PR-8",
+      "mindestabstand": {
+        "wert": 14,
+        "einheit": "kalendertage"
+      },
+      "quelle": "vermutet",
+      "hinweis": "Annahme: Unterlagen gehen mindestens 14 Kalendertage vor der Sitzung raus."
+    },
+    {
+      "von": "PR-6",
+      "nach": "PR-7",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PR-7",
+      "nach": "PR-8",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PF-1",
+      "nach": "PF-3",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PF-2",
+      "nach": "PF-3",
+      "mindestabstand": {
+        "wert": 0,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "PF-3",
+      "nach": "PR-8",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet",
+      "hinweis": "Gremienübergreifend: der Finanzteil muss vor der Prüfungsausschuss-Sitzung freigegeben sein (vermutet)."
+    },
+    {
+      "von": "AR-1",
+      "nach": "AR-4",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "AR-4",
+      "nach": "AR-8",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "AR-2",
+      "nach": "AR-5",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "AR-3",
+      "nach": "AR-5",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "AR-5",
+      "nach": "AR-6",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "AR-6",
+      "nach": "AR-7",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet"
+    },
+    {
+      "von": "AR-7",
+      "nach": "AR-8",
+      "mindestabstand": {
+        "wert": 14,
+        "einheit": "kalendertage"
+      },
+      "quelle": "vermutet",
+      "hinweis": "Annahme: Unterlagen gehen mindestens 14 Kalendertage vor der Sitzung raus."
+    },
+    {
+      "von": "PA-9",
+      "nach": "AR-8",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet",
+      "hinweis": "Gremienübergreifend: Ausschuss tagt vor dem Aufsichtsrat (vermutet)."
+    },
+    {
+      "von": "PR-8",
+      "nach": "AR-8",
+      "mindestabstand": {
+        "wert": 1,
+        "einheit": "arbeitstage"
+      },
+      "quelle": "vermutet",
+      "hinweis": "Gremienübergreifend: Ausschuss tagt vor dem Aufsichtsrat (vermutet)."
+    }
+  ]
+}

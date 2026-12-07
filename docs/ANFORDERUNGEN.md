@@ -138,6 +138,7 @@ Uhrzeiten und Abstände in Minuten zwischen Terminen einer Person sind **Phase 2
 ## 5. Ansichten
 
 1. **Zeitstrahl** (Hauptansicht): X = Datum, Y = eine Spur je Gremium (umschaltbar auf eine Zeile je Eintrag). Gremienfarben, Sitzungen als Raute, Zeiträume als Balken, Wochenenden/Feiertage grau, Abwesenheiten schraffiert, kritische Tage gelb/rot hinterlegt, Heute-Linie, Abhängigkeitspfeile ein-/ausblendbar. Klick öffnet Details. Später Drag & Drop mit Vorschau.
+2. **Kalender**: Monats-, Wochen- und Tagesansicht umschaltbar, Einträge in Gremienfarbe, Feiertage, Abwesenheiten und kritische Tage markiert, Verschieben per Drag & Drop mit Vorschau (ergänzt 07.12.2026, siehe E26).
 2. **Liste**: sortier- und filterbar (Gremium, Person, Status), Spalten Datum, Fenster, Puffer, Konflikte.
 3. **Unterlagen-Board**: Spalten = Status, Karten = Unterlagen in Gremienfarbe mit nächster Station, Datum und Ampel.
 4. **Konflikte & kritische Tage**: Seitenleiste mit allen Konflikten und Warnungen, Klick springt zum Eintrag.

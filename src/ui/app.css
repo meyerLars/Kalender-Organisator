@@ -1,119 +1,735 @@
 :root {
+  --text: #1f2328;
+  --leise: #59636e;
+  --linie: #d1d9e0;
+  --linie-hell: #eaeef2;
+  --flaeche: #ffffff;
+  --grund: #f6f8fa;
+  --akzent: #0969da;
+  --rot: #cf222e;
+  --rot-hell: #ffebe9;
+  --gelb: #9a6700;
+  --gelb-hell: #fff8c5;
+  --gruen: #1a7f37;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  line-height: 1.5;
-  color: #1f2328;
-  background: #f6f7f9;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--grund);
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
 }
 
-main {
-  max-width: 56rem;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 1px solid var(--linie);
+  background: var(--flaeche);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--grund);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.primaer {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: #fff;
+}
+
+button.primaer:hover:not(:disabled) {
+  background: #0757b8;
+}
+
+button.gefahr {
+  color: var(--rot);
+}
+
+button.klein {
+  font-size: 0.85rem;
+  padding: 0.15rem 0.5rem;
+}
+
+button.link {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--akzent);
+  text-decoration: underline;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  padding: 0.3rem 0.45rem;
+  background: var(--flaeche);
+}
+
+:focus-visible {
+  outline: 2px solid var(--akzent);
+  outline-offset: 1px;
+}
+
+.tipp {
+  color: var(--leise);
+  font-size: 0.85rem;
+}
+
+.leer {
+  color: var(--leise);
+  margin: 0.25rem 0 1rem;
+}
+
+.app {
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
+  padding: 0.75rem 1rem 2rem;
 }
 
-h1 {
-  margin: 0.2rem 0 0.5rem;
-  font-size: 1.6rem;
-}
-
-h2 {
-  font-size: 1.15rem;
-  margin: 2rem 0 0.75rem;
+/* Kopf */
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: flex-end;
+  justify-content: space-between;
 }
 
 .untertitel {
-  margin: 0;
-  color: #57606a;
-  font-size: 0.9rem;
+  color: var(--leise);
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.hinweis {
+h1 {
   margin: 0;
-  color: #57606a;
+  font-size: 1.35rem;
 }
 
-.kennzahlen {
+.kopf-aktionen {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-.kennzahlen div {
-  flex: 1 1 8rem;
-  background: #fff;
-  border: 1px solid #d8dee4;
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-}
-
-.kennzahlen strong {
-  display: block;
-  font-size: 1.8rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.gremien {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
   gap: 0.4rem;
-}
-
-.gremien li {
-  display: flex;
   align-items: center;
 }
 
-.farbpunkt {
-  display: inline-block;
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 50%;
-  margin-right: 0.5rem;
-  flex: none;
+.stichtag {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--leise);
 }
 
-.ziel {
-  margin-left: 0.5rem;
-  font-size: 0.75rem;
-  padding: 0 0.4rem;
+/* Szenarien */
+.szenarien {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.6rem;
+  background: #ddf4ff;
+  border: 1px solid #b6e3ff;
+  border-radius: 8px;
+}
+
+.szenarien button {
+  background: #fff;
+  border-color: #b6e3ff;
+}
+
+.szenarien strong {
+  display: inline-block;
+  min-width: 1.3rem;
   border-radius: 4px;
-  background: #1f2328;
+  background: var(--akzent);
   color: #fff;
+  text-align: center;
+  margin-right: 0.2rem;
+}
+
+/* Meldungen */
+.meldung {
+  position: relative;
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 2.2rem 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--linie);
+  background: var(--flaeche);
+}
+
+.meldung.fehler {
+  border-color: #ffcecb;
+  background: var(--rot-hell);
+  color: #82071e;
+}
+
+.meldung.info {
+  border-color: #aceebb;
+  background: #dafbe1;
+}
+
+.meldung ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.meldung .schliessen {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  border: none;
+  background: none;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  align-items: flex-end;
+  margin-top: 0.75rem;
+  border-bottom: 1px solid var(--linie);
+}
+
+.tabs a {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  color: var(--leise);
+  text-decoration: none;
+}
+
+.tabs a[aria-current='page'] {
+  background: var(--flaeche);
+  border-color: var(--linie);
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: -1px;
+}
+
+.zusammenfassung {
+  margin-left: auto;
+  padding: 0.4rem 0;
+  color: var(--leise);
+  font-size: 0.85rem;
+}
+
+/* Inhalt + Konfliktleiste */
+.inhalt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .inhalt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ansicht {
+  min-width: 0;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  padding: 0.6rem;
+}
+
+.werkzeuge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Zeitstrahl */
+.zeitstrahl-rahmen {
+  display: flex;
+  border: 1px solid var(--linie-hell);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.spurtitel {
+  position: relative;
+  flex: 0 0 9.5rem;
+  border-right: 1px solid var(--linie);
+  background: var(--grund);
+}
+
+.spurtitel div {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0.35rem 0.4rem 0 0.5rem;
+  border-left: 5px solid;
+  border-top: 1px solid var(--linie-hell);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .spurtitel {
+    flex-basis: 5.5rem;
+  }
+}
+
+.zeitstrahl-scroll {
+  overflow-x: auto;
+  flex: 1;
+}
+
+.zeitstrahl svg {
+  display: block;
+  user-select: none;
+}
+
+.tag-frei {
+  fill: #eef1f4;
+}
+
+.tag-gelb {
+  fill: #fff3b0;
+}
+
+.tag-rot {
+  fill: #ffd6d2;
+}
+
+.monat {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.tagnr {
+  font-size: 10px;
+  text-anchor: middle;
+  fill: var(--leise);
+}
+
+.tagnr.frei {
+  fill: #afb8c1;
+}
+
+.spurlinie {
+  stroke: var(--linie-hell);
+}
+
+.label {
+  font-size: 11px;
+  fill: var(--text);
+  pointer-events: none;
+}
+
+.pfeil {
+  fill: none;
+  stroke: #8c959f;
+  stroke-width: 1.2;
+  opacity: 0.7;
+}
+
+.pfeil.rot {
+  stroke: var(--rot);
+  stroke-width: 2;
+  opacity: 1;
+}
+
+.heute {
+  stroke: var(--akzent);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.heute-text {
+  font-size: 10px;
+  fill: var(--akzent);
+}
+
+.element {
+  cursor: grab;
+  touch-action: none;
+}
+
+.element:active {
+  cursor: grabbing;
+}
+
+.element:focus-visible {
+  outline: none;
+}
+
+.element:focus-visible rect {
+  stroke: var(--akzent);
+  stroke-width: 3;
+}
+
+/* Liste */
+.tabelle-scroll {
+  overflow-x: auto;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  background: #fff;
-  border: 1px solid #d8dee4;
-  border-radius: 8px;
-  overflow: hidden;
-  display: block;
-  overflow-x: auto;
+  font-size: 0.88rem;
 }
 
 th,
 td {
   text-align: left;
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #eaeef2;
-  white-space: nowrap;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--linie-hell);
+  vertical-align: top;
 }
 
 th {
-  background: #f6f8fa;
+  background: var(--grund);
+  white-space: nowrap;
+}
+
+.liste td:first-child {
+  white-space: nowrap;
+}
+
+.liste tbody tr {
+  cursor: pointer;
+}
+
+.liste tbody tr:hover {
+  background: var(--grund);
+}
+
+tr.markiert {
+  background: #ddf4ff !important;
+}
+
+tr.erledigt {
+  opacity: 0.55;
+}
+
+.sortieren {
+  border: none;
+  background: none;
+  padding: 0;
   font-weight: 600;
 }
 
-tbody tr:last-child td {
-  border-bottom: none;
+.titel {
+  min-width: 12rem;
+}
+
+.kennung {
+  margin-left: 0.4rem;
+  font-size: 0.72rem;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+  background: #eaeef2;
+  color: var(--leise);
+}
+
+td.knapp {
+  color: var(--gelb);
+  font-weight: 600;
+}
+
+.hinweise {
+  min-width: 14rem;
+  font-size: 0.8rem;
+}
+
+.hinweise .konflikt {
+  color: var(--rot);
+}
+
+.hinweise .warnung {
+  color: var(--gelb);
+}
+
+.farbpunkt {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  vertical-align: -0.05rem;
+}
+
+/* Konfliktleiste */
+.konfliktleiste {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  position: sticky;
+  top: 1rem;
+}
+
+.konfliktleiste h2 {
+  font-size: 0.95rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.konfliktleiste summary {
+  cursor: pointer;
+}
+
+.konfliktleiste summary h2 {
+  display: inline;
+}
+
+.konfliktleiste ul {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.befund {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 0.8rem;
+  border-left-width: 4px;
+}
+
+.befund.konflikt {
+  border-left-color: var(--rot);
+  background: var(--rot-hell);
+}
+
+.befund.warnung {
+  border-left-color: #d4a72c;
+}
+
+.befund.warnung.rot {
+  border-left-color: var(--rot);
+}
+
+.befund .typ {
+  display: block;
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--leise);
+}
+
+.zahl {
+  display: inline-block;
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+.zahl.rot {
+  background: var(--rot);
+}
+
+.zahl.gruen {
+  background: var(--gruen);
+}
+
+.zahl.gelb {
+  background: #d4a72c;
+}
+
+/* Dialoge */
+.dialog {
+  width: min(52rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.2);
+}
+
+.dialog::backdrop {
+  background: rgb(31 35 40 / 0.4);
+}
+
+.dialog h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.dialog h3 {
+  font-size: 0.95rem;
+  margin: 1rem 0 0.4rem;
+}
+
+.felder {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.6rem 0.9rem;
+}
+
+.felder label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--leise);
+}
+
+.felder label input,
+.felder label select,
+.felder label textarea {
+  color: var(--text);
+}
+
+.felder .breit {
+  grid-column: 1 / -1;
+}
+
+fieldset {
+  border: 1px solid var(--linie-hell);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem 0.6rem;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+legend {
+  color: var(--leise);
+  font-size: 0.85rem;
+  padding: 0 0.25rem;
+}
+
+fieldset.beteiligte label,
+fieldset.schalter label {
+  display: block;
+  color: var(--text);
+}
+
+.zweispaltig {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.verbindung {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.verbindung select:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.verbindung input {
+  width: 3.8rem;
+}
+
+.vorschlag-bereich {
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--grund);
+  border-radius: 8px;
+}
+
+.vorschlaege ol {
+  margin: 0.4rem 0 0;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.vorschlaege li > div {
+  display: inline-block;
+  width: calc(100% - 7rem);
+  vertical-align: top;
+}
+
+.vorschlaege li > button {
+  float: right;
+}
+
+.bewertung {
+  color: var(--leise);
+  font-size: 0.8rem;
+}
+
+.begruendung {
+  font-size: 0.85rem;
+}
+
+.aktionen {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.aktionen .abstand {
+  flex: 1;
+}
+
+.vorschau .grund {
+  font-size: 0.82rem;
+  color: var(--leise);
+}
+
+.befunde {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+}
+
+.befunde .konflikt {
+  color: #82071e;
+}
+
+.befunde .warnung {
+  color: var(--gelb);
+}
+
+details {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.fuss {
+  margin-top: 1.5rem;
+  color: var(--leise);
+  font-size: 0.8rem;
 }

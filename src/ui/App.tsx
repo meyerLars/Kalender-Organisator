@@ -1,8 +1,10 @@
 import demoJson from '../../data/demo/demo-zyklus.json'
-import type { Plan } from '../engine/typen.ts'
+import { pruefePlan } from '../engine/schema.ts'
 
 // Bis M3 (Speicherung) zeigt die Seite nur die Demo-Daten.
-const plan = demoJson as Plan
+const geprueft = pruefePlan(demoJson)
+if (!geprueft.ok) throw new Error(`Demo-Daten ungültig:\n${geprueft.fehler.join('\n')}`)
+const plan = geprueft.plan
 
 export function App() {
   const gremiumName = new Map(plan.gremien.map((g) => [g.id, g.name]))

@@ -52,6 +52,11 @@ export interface SlotSerie {
   id: string
   name: string
   termineBekannt: IsoDatum[]
+  /**
+   * true = termineBekannt ist vollständig gepflegt; dann dürfen Slot-Einträge auf jeden Serientermin wandern.
+   * Fehlt oder false: Slot-Einträge gelten als fest (ENTSCHEIDUNGEN E9).
+   */
+  gepflegt?: boolean
   hinweis?: string
 }
 

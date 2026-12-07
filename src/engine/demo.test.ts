@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import demoJson from '../../data/demo/demo-zyklus.json'
-import type { Plan } from './typen.ts'
+import { ladeDemo } from './testhilfen.ts'
 
-// Bis zum zod-Schema (M1) nur eine Typzusicherung; der Test prüft die Struktur.
-const demo = demoJson as Plan
+const demo = ladeDemo()
 
 describe('Demo-Daten', () => {
   it('haben Schema-Version 1 und einen Titel', () => {

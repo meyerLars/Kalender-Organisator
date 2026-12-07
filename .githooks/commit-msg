@@ -1,0 +1,3 @@
+#!/bin/sh
+# Prüft die Commit-Message auf Begriffe aus data/private/verbotene-begriffe.txt.
+exec node scripts/pruefe-begriffe.mjs --commit-msg "$1"

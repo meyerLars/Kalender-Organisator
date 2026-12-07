@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blockiert Commits mit Begriffen aus data/private/verbotene-begriffe.txt
+# oder mit gestagten Dateien aus data/private/. Aktiviert durch npm install (prepare).
+exec node scripts/pruefe-begriffe.mjs

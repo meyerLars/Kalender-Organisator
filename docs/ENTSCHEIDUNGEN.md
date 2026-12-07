@@ -18,3 +18,5 @@ Getroffene Annahmen mit Begründung. Wer davon abweicht, ändert den Eintrag hie
 | E12 | Kein Router mit echten Pfaden, Tabs über State oder Hash | GitHub Pages liefert für unbekannte Pfade 404 | gesetzt |
 | E13 | Repo bleibt privat, bis die Demo fertig ist (M4); bis dahin Deployment nur manuell, Vorschau lokal mit `npm run preview` | Lars will erst veröffentlichen, wenn es vorzeigbar ist | gesetzt (07.12.2026) |
 | E14 | Versionierte Dateien enthalten nur Demo-Begriffe; echte Kürzel stehen in `data/private/`; ein pre-commit-Hook prüft das | Beim Veröffentlichen wird die gesamte Git-Historie öffentlich | gesetzt (07.12.2026) |
+| E15 | Node 26 (LTS, `.nvmrc`) lokal und in CI; TypeScript bleibt auf 6.0 | Vite 8, Vitest 5 und ESLint 10 brauchen Node ≥ 22.12; typescript-eslint unterstützt TypeScript 7 noch nicht | gesetzt (07.12.2026) |
+| E16 | Hooks prüfen zusätzlich Commit-Messages (`commit-msg`) und blockieren gestagte Pfade unter `data/private/` (auch bei `git add -f`) | Commit-Messages werden mit dem Repo öffentlich; `.gitignore` schützt nicht vor `git add -f` | gesetzt (07.12.2026) |
